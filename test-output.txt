@@ -1,0 +1,19 @@
+🧪 Testing Complete Booking Flow
+
+Step 1️⃣  - Logging in...
+Status: 200
+✅ Login successful
+Token: eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJod...
+
+Step 2️⃣  - Getting ferries...
+Status: 200
+✅ Found 3 ferries
+First ferry: M2M-1 - Mumbai → Alibaug
+
+Step 3️⃣  - Creating booking...
+Status: 201
+✅ Booking created successfully!
+Booking ID: 2
+Total Amount: 350
+
+✅ Testing complete

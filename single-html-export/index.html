@@ -1,0 +1,1715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payfikar Travels | Single HTML Frontend</title>
+  <style>
+    :root {
+      --bg: #f5efe6;
+      --surface: rgba(255, 255, 255, 0.88);
+      --surface-strong: #ffffff;
+      --ink: #10243a;
+      --muted: #5e6d7d;
+      --line: rgba(16, 36, 58, 0.12);
+      --primary: #0b5b8f;
+      --primary-deep: #083b5d;
+      --accent: #d9863a;
+      --accent-soft: #f3dcc4;
+      --success: #1d6d48;
+      --danger: #a23739;
+      --shadow: 0 24px 70px rgba(16, 36, 58, 0.14);
+      --radius-xl: 34px;
+      --radius-lg: 26px;
+      --radius-md: 20px;
+      --radius-sm: 14px;
+      --shell: min(1180px, calc(100vw - 32px));
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "Trebuchet MS", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(11, 91, 143, 0.14), transparent 28%),
+        radial-gradient(circle at right 20%, rgba(217, 134, 58, 0.14), transparent 30%),
+        linear-gradient(180deg, #fcf9f4 0%, var(--bg) 100%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .shell {
+      width: var(--shell);
+      margin: 0 auto;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(245, 239, 230, 0.82);
+      border-bottom: 1px solid rgba(16, 36, 58, 0.05);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 16px 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 220px;
+    }
+
+    .brand-mark {
+      width: 52px;
+      height: 52px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #fff;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      box-shadow: 0 16px 35px rgba(11, 91, 143, 0.28);
+    }
+
+    .brand strong,
+    .brand small {
+      display: block;
+    }
+
+    .brand strong {
+      font-size: 1rem;
+    }
+
+    .brand small {
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      flex: 1;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.94rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .menu-toggle {
+      display: none;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 999px;
+      padding: 10px 14px;
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 18px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      color: #fff;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      box-shadow: 0 16px 30px rgba(11, 91, 143, 0.22);
+    }
+
+    .btn-secondary {
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.84);
+      border-color: var(--line);
+    }
+
+    .hero {
+      padding: 28px 0 10px;
+    }
+
+    .hero-stage {
+      position: relative;
+      min-height: 740px;
+      overflow: hidden;
+      border-radius: 40px;
+      box-shadow: var(--shadow);
+      background: #0c2234;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.7s ease;
+    }
+
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .slide.theme-one {
+      background:
+        linear-gradient(135deg, rgba(7, 20, 32, 0.18), rgba(7, 20, 32, 0.68)),
+        radial-gradient(circle at 20% 30%, rgba(8, 198, 223, 0.36), transparent 22%),
+        linear-gradient(135deg, #0a4166 0%, #1173a7 42%, #e39a52 100%);
+    }
+
+    .slide.theme-two {
+      background:
+        linear-gradient(135deg, rgba(7, 20, 32, 0.16), rgba(7, 20, 32, 0.72)),
+        radial-gradient(circle at 72% 22%, rgba(255, 255, 255, 0.16), transparent 18%),
+        linear-gradient(120deg, #0d3b58 0%, #14698c 45%, #c97a2d 100%);
+    }
+
+    .slide.theme-three {
+      background:
+        linear-gradient(135deg, rgba(7, 20, 32, 0.14), rgba(7, 20, 32, 0.7)),
+        radial-gradient(circle at 65% 20%, rgba(247, 208, 159, 0.22), transparent 20%),
+        linear-gradient(120deg, #0f2840 0%, #135e8c 40%, #e1a45c 100%);
+    }
+
+    .slide::after {
+      content: "";
+      position: absolute;
+      inset: auto -5% -18% auto;
+      width: 54%;
+      height: 70%;
+      background:
+        radial-gradient(circle at 30% 28%, rgba(255, 255, 255, 0.95) 0 3px, transparent 4px),
+        radial-gradient(circle at 66% 16%, rgba(255, 255, 255, 0.72) 0 2px, transparent 3px),
+        radial-gradient(circle at 52% 44%, rgba(255, 255, 255, 0.6) 0 2px, transparent 3px),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0));
+      opacity: 0.7;
+      transform: rotate(-8deg);
+    }
+
+    .slide-content {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+      min-height: 740px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 120px 56px 110px;
+      color: #fff;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #f7d09f;
+      backdrop-filter: blur(10px);
+    }
+
+    .display {
+      margin: 18px 0 16px;
+      font-family: "Palatino Linotype", Georgia, serif;
+      font-size: clamp(2.8rem, 6.2vw, 5.6rem);
+      line-height: 0.94;
+      letter-spacing: -0.04em;
+    }
+
+    .lead {
+      margin: 0;
+      max-width: 620px;
+      font-size: 1.06rem;
+      line-height: 1.8;
+      color: rgba(255, 255, 255, 0.86);
+    }
+
+    .hero-actions,
+    .hero-tags,
+    .slider-dots,
+    .route-badges,
+    .pill-list,
+    .contact-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-actions {
+      margin-top: 28px;
+    }
+
+    .hero-tags {
+      margin-top: 22px;
+    }
+
+    .hero-tags span,
+    .route-badges span,
+    .pill-list li,
+    .contact-list span {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+    }
+
+    .slider-dots {
+      position: absolute;
+      left: 56px;
+      bottom: 36px;
+      z-index: 2;
+    }
+
+    .slider-dots button {
+      width: 42px;
+      height: 7px;
+      border: 0;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.38);
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .slider-dots button.active {
+      background: #ffffff;
+    }
+
+    .metrics {
+      position: relative;
+      z-index: 2;
+      margin-top: -58px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      padding: 0 22px;
+    }
+
+    .metric-card,
+    .panel,
+    .card,
+    .faq-item,
+    .availability,
+    .footer-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+    }
+
+    .metric-card {
+      padding: 20px;
+      border-radius: 24px;
+    }
+
+    .metric-card strong,
+    .metric-card span {
+      display: block;
+    }
+
+    .metric-card strong {
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+
+    .metric-card span {
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .section {
+      padding: 86px 0 0;
+    }
+
+    .section-head {
+      max-width: 720px;
+      margin-bottom: 32px;
+    }
+
+    .section-head h2 {
+      margin: 12px 0;
+      font-family: "Palatino Linotype", Georgia, serif;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .feature-grid,
+    .route-grid,
+    .fleet-grid,
+    .explore-grid,
+    .faq-grid,
+    .footer-grid,
+    .ops-grid {
+      display: grid;
+      gap: 20px;
+    }
+
+    .feature-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin-top: 30px;
+    }
+
+    .route-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .fleet-grid,
+    .explore-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .faq-grid {
+      grid-template-columns: 1.2fr 0.8fr;
+      align-items: start;
+    }
+
+    .footer-grid {
+      grid-template-columns: 1.4fr 1fr 1fr;
+    }
+
+    .ops-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .card,
+    .panel,
+    .availability,
+    .footer-card {
+      border-radius: var(--radius-lg);
+    }
+
+    .card {
+      padding: 26px;
+    }
+
+    .panel {
+      padding: 30px;
+    }
+
+    .card h3,
+    .panel h3,
+    .availability h3,
+    .footer-card h3 {
+      margin: 10px 0 12px;
+      font-family: "Palatino Linotype", Georgia, serif;
+      font-size: 1.35rem;
+    }
+
+    .card p,
+    .panel p,
+    .availability p,
+    .footer-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .card-kicker {
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .booking-wrap {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .booking-panel {
+      padding: 30px;
+    }
+
+    .toggle-group {
+      display: inline-flex;
+      gap: 10px;
+      padding: 8px;
+      margin: 22px 0 18px;
+      border-radius: 999px;
+      background: #efe6db;
+    }
+
+    .toggle-group button {
+      border: 0;
+      border-radius: 999px;
+      padding: 10px 16px;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .toggle-group button.active {
+      background: #fff;
+      color: var(--primary);
+      box-shadow: 0 8px 20px rgba(16, 36, 58, 0.08);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      border: 1px solid rgba(16, 36, 58, 0.12);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 14px;
+      padding: 14px 16px;
+      outline: none;
+    }
+
+    .field textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .helper {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .availability {
+      padding: 28px;
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .availability-shell {
+      display: grid;
+      gap: 16px;
+    }
+
+    .availability-route {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .availability-route span {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: #f2ece5;
+      color: var(--primary-deep);
+      font-size: 0.88rem;
+      font-weight: 800;
+    }
+
+    .fare-box {
+      display: grid;
+      gap: 12px;
+    }
+
+    .fare-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(16, 36, 58, 0.04);
+    }
+
+    .fare-row span {
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .fare-row strong {
+      color: var(--ink);
+    }
+
+    .status {
+      padding: 14px 16px;
+      border-radius: 16px;
+      font-weight: 800;
+    }
+
+    .status.success {
+      color: var(--success);
+      background: rgba(29, 109, 72, 0.1);
+    }
+
+    .status.error {
+      color: var(--danger);
+      background: rgba(162, 55, 57, 0.1);
+    }
+
+    .route-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .route-card::before,
+    .fleet-visual::before,
+    .explore-visual::before,
+    .contact-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.95;
+    }
+
+    .route-card::before {
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0), rgba(243, 220, 196, 0.6)),
+        linear-gradient(135deg, rgba(11, 91, 143, 0.06), rgba(217, 134, 58, 0.14));
+    }
+
+    .route-card > *,
+    .fleet-visual > *,
+    .explore-visual > *,
+    .contact-hero > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .route-card h3 {
+      margin-top: 14px;
+      margin-bottom: 10px;
+    }
+
+    .fleet-card,
+    .explore-card {
+      overflow: hidden;
+      padding: 0;
+    }
+
+    .fleet-visual,
+    .explore-visual,
+    .contact-hero {
+      min-height: 220px;
+      position: relative;
+      display: flex;
+      align-items: end;
+      padding: 22px;
+      color: #fff;
+      background: #14334a;
+    }
+
+    .fleet-visual.one {
+      background:
+        linear-gradient(135deg, rgba(7, 20, 32, 0.24), rgba(7, 20, 32, 0.6)),
+        linear-gradient(135deg, #0e5076 0%, #0d6ca3 52%, #de8e43 100%);
+    }
+
+    .fleet-visual.two {
+      background:
+        linear-gradient(135deg, rgba(7, 20, 32, 0.24), rgba(7, 20, 32, 0.58)),
+        linear-gradient(135deg, #103852 0%, #166f8c 48%, #da9b58 100%);
+    }
+
+    .fleet-visual.three {
+      background:
+        linear-gradient(135deg, rgba(7, 20, 32, 0.22), rgba(7, 20, 32, 0.6)),
+        linear-gradient(135deg, #12314a 0%, #146084 52%, #cf7c32 100%);
+    }
+
+    .explore-visual.one {
+      background:
+        linear-gradient(135deg, rgba(7, 20, 32, 0.2), rgba(7, 20, 32, 0.56)),
+        linear-gradient(135deg, #0d466a 0%, #1b7b95 48%, #dc9657 100%);
+    }
+
+    .explore-visual.two {
+      background:
+        linear-gradient(135deg, rgba(7, 20, 32, 0.2), rgba(7, 20, 32, 0.6)),
+        linear-gradient(135deg, #123758 0%, #14648f 48%, #e2a45e 100%);
+    }
+
+    .explore-visual.three,
+    .contact-hero {
+      background:
+        linear-gradient(135deg, rgba(7, 20, 32, 0.18), rgba(7, 20, 32, 0.62)),
+        linear-gradient(135deg, #0c3f64 0%, #1370a3 50%, #c8792c 100%);
+    }
+
+    .fleet-visual::before,
+    .explore-visual::before,
+    .contact-hero::before {
+      background:
+        radial-gradient(circle at 22% 18%, rgba(255, 255, 255, 0.18), transparent 18%),
+        radial-gradient(circle at 68% 26%, rgba(255, 255, 255, 0.12), transparent 20%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0), rgba(7, 20, 32, 0.28));
+    }
+
+    .card-body {
+      padding: 24px 24px 26px;
+    }
+
+    .pill-list {
+      list-style: none;
+      padding: 0;
+      margin: 16px 0 0;
+    }
+
+    .pill-list li {
+      color: var(--primary-deep);
+      background: #f2ece5;
+      border: 0;
+    }
+
+    .ops-panel {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .art-panel {
+      min-height: 100%;
+      padding: 28px;
+      border-radius: var(--radius-xl);
+      color: #fff;
+      background:
+        linear-gradient(135deg, rgba(7, 20, 32, 0.16), rgba(7, 20, 32, 0.68)),
+        radial-gradient(circle at 24% 26%, rgba(255, 255, 255, 0.12), transparent 18%),
+        linear-gradient(135deg, #0b4166 0%, #116f9a 44%, #dc9555 100%);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .art-panel::before {
+      content: "";
+      position: absolute;
+      inset: auto auto -16% -4%;
+      width: 76%;
+      height: 66%;
+      border-radius: 50%;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0));
+      transform: rotate(-10deg);
+    }
+
+    .art-panel > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .accordion {
+      display: grid;
+      gap: 16px;
+    }
+
+    .faq-item {
+      border-radius: 22px;
+      overflow: hidden;
+    }
+
+    .faq-question {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 22px 24px;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      text-align: left;
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    .faq-answer {
+      display: none;
+      padding: 0 24px 22px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .faq-item.open .faq-answer {
+      display: block;
+    }
+
+    .contact-hero {
+      min-height: 100%;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+    }
+
+    .contact-list {
+      margin-top: 18px;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .contact-list span {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .site-footer {
+      margin-top: 86px;
+      padding: 28px 0 36px;
+    }
+
+    .footer-card {
+      padding: 28px;
+      background: linear-gradient(180deg, rgba(11, 27, 44, 0.96), rgba(11, 27, 44, 0.9));
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .footer-card p,
+    .footer-card a {
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .footer-card ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .footer-bottom {
+      margin-top: 16px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 1024px) {
+      .metrics,
+      .feature-grid,
+      .route-grid,
+      .fleet-grid,
+      .explore-grid,
+      .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .booking-wrap,
+      .faq-grid,
+      .ops-panel {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 780px) {
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .nav-wrap {
+        flex-wrap: wrap;
+      }
+
+      .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        padding-top: 8px;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-actions {
+        width: 100%;
+      }
+
+      .hero-stage,
+      .slide-content {
+        min-height: 660px;
+      }
+
+      .slide-content {
+        padding: 64px 28px 92px;
+      }
+
+      .slider-dots {
+        left: 28px;
+        bottom: 28px;
+      }
+
+      .metrics {
+        margin-top: 18px;
+        padding: 0;
+      }
+
+      .metrics,
+      .feature-grid,
+      .route-grid,
+      .fleet-grid,
+      .explore-grid,
+      .footer-grid,
+      .ops-grid,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .card,
+      .panel,
+      .booking-panel,
+      .availability,
+      .footer-card {
+        padding: 22px;
+      }
+
+      .display {
+        font-size: clamp(2.5rem, 12vw, 4.2rem);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell nav-wrap">
+      <a class="brand" href="#home">
+        <span class="brand-mark">PT</span>
+        <span>
+          <strong>Payfikar Travels</strong>
+          <small>Coastal travel, route booking, and premium sea journeys</small>
+        </span>
+      </a>
+
+      <button class="menu-toggle" type="button" id="menuToggle">Menu</button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#booking">Book Now</a>
+        <a href="#routes">Routes</a>
+        <a href="#fleet">Fleet</a>
+        <a href="#explore">Explore</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-secondary" href="#faq">Travel Help</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="shell">
+        <div class="hero-stage">
+          <article class="slide theme-one active">
+            <div class="slide-content">
+              <span class="eyebrow">Premium Coastal Crossings</span>
+              <h1 class="display">Leave the road behind with Payfikar Travels</h1>
+              <p class="lead">
+                Fast booking, clean design, premium sea journeys, and a calm travel experience from the first click to boarding.
+              </p>
+              <div class="hero-actions">
+                <a class="btn btn-primary" href="#booking">Book Now</a>
+                <a class="btn btn-secondary" href="#fleet">Explore Fleet</a>
+              </div>
+              <div class="hero-tags">
+                <span>Ro-Ro Inspired</span>
+                <span>Passenger + Vehicle</span>
+                <span>Modern Schedule Search</span>
+                <span>Launch-ready Look</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="slide theme-two">
+            <div class="slide-content">
+              <span class="eyebrow">Passenger + Vehicle Ready</span>
+              <h2 class="display">Ro-Ro inspired booking for passengers, bikes, and cars</h2>
+              <p class="lead">
+                Choose your sailing, lock your travel date, and move into a cleaner booking flow built for real departures.
+              </p>
+              <div class="hero-actions">
+                <a class="btn btn-primary" href="#routes">See Routes</a>
+                <a class="btn btn-secondary" href="#contact">Get Support</a>
+              </div>
+              <div class="hero-tags">
+                <span>Fast reservations</span>
+                <span>Comfort-first journeys</span>
+                <span>Vehicle-friendly travel</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="slide theme-three">
+            <div class="slide-content">
+              <span class="eyebrow">Travel-first Frontend</span>
+              <h2 class="display">A stronger one-page booking experience in pure HTML</h2>
+              <p class="lead">
+                This standalone file keeps the premium ferry feel while removing React, npm, and separate frontend assets.
+              </p>
+              <div class="hero-actions">
+                <a class="btn btn-primary" href="#booking">Check Availability</a>
+                <a class="btn btn-secondary" href="#explore">Journey Inspiration</a>
+              </div>
+              <div class="hero-tags">
+                <span>Single file</span>
+                <span>Inline CSS</span>
+                <span>Inline JavaScript</span>
+                <span>Easy to share</span>
+              </div>
+            </div>
+          </article>
+
+          <div class="slider-dots" id="sliderDots">
+            <button class="active" type="button" aria-label="Show slide 1"></button>
+            <button type="button" aria-label="Show slide 2"></button>
+            <button type="button" aria-label="Show slide 3"></button>
+          </div>
+        </div>
+
+        <div class="metrics">
+          <div class="metric-card">
+            <strong>Schedule-first search</strong>
+            <span>Route discovery, date selection, passenger count, and vehicle options from one booking surface.</span>
+          </div>
+          <div class="metric-card">
+            <strong>Premium public pages</strong>
+            <span>Hero storytelling, route cards, fleet highlights, and help content designed for a live ferry site.</span>
+          </div>
+          <div class="metric-card">
+            <strong>Single HTML export</strong>
+            <span>No React build, no external stylesheets, and no extra asset dependency needed to preview the frontend.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="shell">
+        <div class="section-head">
+          <span class="card-kicker">Why Payfikar</span>
+          <h2>Designed to feel closer to a premium ferry portal</h2>
+          <p>
+            Large hero slides, schedule-first discovery, and a cleaner booking handoff create a more credible live-ready experience for coastal travel.
+          </p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="card">
+            <span class="card-kicker">Highlight</span>
+            <h3>Premium booking flow</h3>
+            <p>A simple reservation experience for passengers, families, and vehicle travelers.</p>
+          </article>
+          <article class="card">
+            <span class="card-kicker">Highlight</span>
+            <h3>Comfort-first journeys</h3>
+            <p>Designed around lounge-style travel, scenic crossings, and smooth boarding support.</p>
+          </article>
+          <article class="card">
+            <span class="card-kicker">Highlight</span>
+            <h3>Trusted route planning</h3>
+            <p>Clear route details, quick search, and dependable options for coastal getaways.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="booking">
+      <div class="shell">
+        <div class="booking-wrap">
+          <section class="panel booking-panel">
+            <span class="card-kicker">Plan Your Journey</span>
+            <h3>Search routes and continue to booking</h3>
+            <p>Choose departure, destination, date, passengers, and vehicle type from one clean booking surface.</p>
+
+            <div class="toggle-group" aria-label="Trip type">
+              <button class="active" type="button" data-trip="one-way">One Way</button>
+              <button type="button" data-trip="round-trip">Round Trip</button>
+            </div>
+
+            <form id="bookingForm">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="from">Departure</label>
+                  <select id="from" name="from"></select>
+                </div>
+
+                <div class="field">
+                  <label for="to">Destination</label>
+                  <select id="to" name="to"></select>
+                </div>
+
+                <div class="field">
+                  <label for="departureDate">Departure Date</label>
+                  <input id="departureDate" name="departureDate" type="date" required>
+                </div>
+
+                <div class="field hidden" id="returnDateField">
+                  <label for="returnDate">Return Date</label>
+                  <input id="returnDate" name="returnDate" type="date">
+                </div>
+
+                <div class="field">
+                  <label for="passengers">Passengers</label>
+                  <select id="passengers" name="passengers">
+                    <option value="1">1 Passenger</option>
+                    <option value="2">2 Passengers</option>
+                    <option value="3">3 Passengers</option>
+                    <option value="4">4 Passengers</option>
+                    <option value="5">5 Passengers</option>
+                    <option value="6">6 Passengers</option>
+                    <option value="7">7 Passengers</option>
+                    <option value="8">8 Passengers</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="vehicle">Vehicle</label>
+                  <select id="vehicle" name="vehicle">
+                    <option value="none">No vehicle</option>
+                    <option value="bike">Bike</option>
+                    <option value="car">Car</option>
+                    <option value="truck">Small truck</option>
+                  </select>
+                </div>
+
+                <div class="field full">
+                  <label for="specialRequests">Special Requests</label>
+                  <textarea id="specialRequests" name="specialRequests" placeholder="Share seating, assistance, or boarding notes"></textarea>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button class="btn btn-primary" type="submit">Check Availability</button>
+                <span class="helper">This HTML demo shows availability locally and does not require the React app.</span>
+              </div>
+            </form>
+          </section>
+
+          <aside class="availability" id="availabilityCard">
+            <span class="card-kicker">Live-inspired Summary</span>
+            <h3>Ready for departure</h3>
+            <p>Select your route and the card will show a local availability preview with the estimated total fare.</p>
+
+            <div class="availability-shell">
+              <div class="availability-route">
+                <span id="summaryRoute">Mumbai -> Mandwa</span>
+                <span id="summaryDate">Date pending</span>
+                <span id="summaryVehicle">Passenger only</span>
+              </div>
+
+              <div class="fare-box">
+                <div class="fare-row">
+                  <span>Passenger fare</span>
+                  <strong id="passengerFare">Rs 390</strong>
+                </div>
+                <div class="fare-row">
+                  <span>Vehicle add-on</span>
+                  <strong id="vehicleFare">Rs 0</strong>
+                </div>
+                <div class="fare-row">
+                  <span>Total payable</span>
+                  <strong id="totalFare">Rs 390</strong>
+                </div>
+              </div>
+
+              <div class="status success" id="availabilityStatus">
+                Select a route and continue to the next step for booking confirmation.
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="routes">
+      <div class="shell">
+        <div class="section-head">
+          <span class="card-kicker">Popular Routes</span>
+          <h2>Live-inspired route cards with schedule context</h2>
+          <p>These route cards keep the visual direction of the React frontend while working in a single standalone HTML file.</p>
+        </div>
+
+        <div class="route-grid">
+          <article class="card route-card">
+            <span class="card-kicker">60 mins</span>
+            <h3>Mumbai to Mandwa</h3>
+            <p>Ro-Ro and walk-on travel with premium boarding support and dependable departures.</p>
+            <div class="route-badges">
+              <span>From Rs 390</span>
+              <span>Vehicle ready</span>
+            </div>
+          </article>
+
+          <article class="card route-card">
+            <span class="card-kicker">60 mins</span>
+            <h3>Mandwa to Mumbai</h3>
+            <p>Flexible departures with vehicle and passenger options for regular and return travelers.</p>
+            <div class="route-badges">
+              <span>From Rs 390</span>
+              <span>Return friendly</span>
+            </div>
+          </article>
+
+          <article class="card route-card">
+            <span class="card-kicker">75 mins</span>
+            <h3>Mumbai to Alibaug</h3>
+            <p>A smooth weekend gateway route with curated assistance and premium travel styling.</p>
+            <div class="route-badges">
+              <span>From Rs 450</span>
+              <span>Weekend escape</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="fleet">
+      <div class="shell">
+        <div class="section-head">
+          <span class="card-kicker">Our Fleet</span>
+          <h2>Showcasing the Payfikar fleet in a cleaner card-based layout</h2>
+          <p>The original frontend had a premium ferry-style fleet page. This version keeps that storytelling in one portable HTML file.</p>
+        </div>
+
+        <div class="fleet-grid">
+          <article class="card fleet-card">
+            <div class="fleet-visual one">
+              <strong>Payfikar Horizon</strong>
+            </div>
+            <div class="card-body">
+              <span class="card-kicker">200 passengers</span>
+              <h3>High-speed boarding experience</h3>
+              <p>An efficient vessel layout tailored for regular travelers and quick weekend crossings.</p>
+              <ul class="pill-list">
+                <li>Climate-controlled seating</li>
+                <li>Open sea views</li>
+                <li>Vehicle access</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card fleet-card">
+            <div class="fleet-visual two">
+              <strong>Payfikar Breeze</strong>
+            </div>
+            <div class="card-body">
+              <span class="card-kicker">180 passengers</span>
+              <h3>Balanced comfort and turnaround</h3>
+              <p>Built for travelers who want calm interiors, dependable schedules, and a premium look.</p>
+              <ul class="pill-list">
+                <li>Lounge seating</li>
+                <li>Quick boarding</li>
+                <li>Travel support desk</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card fleet-card">
+            <div class="fleet-visual three">
+              <strong>Payfikar Coastline</strong>
+            </div>
+            <div class="card-body">
+              <span class="card-kicker">Passenger + vehicle mix</span>
+              <h3>Ro-Ro focused service</h3>
+              <p>A flexible route option for mixed travel plans that include family groups, bikes, and cars.</p>
+              <ul class="pill-list">
+                <li>Vehicle loading</li>
+                <li>Wide deck access</li>
+                <li>Crew assistance</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="explore">
+      <div class="shell">
+        <div class="section-head">
+          <span class="card-kicker">Journey Inspiration</span>
+          <h2>Travel cards ready for premium ferry storytelling</h2>
+          <p>Destination messaging, route inspiration, and launch-ready visuals now live in a single shareable file.</p>
+        </div>
+
+        <div class="explore-grid">
+          <article class="card explore-card">
+            <div class="explore-visual one">
+              <strong>Mandwa Arrival</strong>
+            </div>
+            <div class="card-body">
+              <p>A short sea escape with access to beaches, weekend stays, and road links into Alibaug.</p>
+              <ul class="pill-list">
+                <li>Weekend escape</li>
+                <li>Quick arrival</li>
+                <li>Scenic sea route</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card explore-card">
+            <div class="explore-visual two">
+              <strong>Mumbai Departure</strong>
+            </div>
+            <div class="card-body">
+              <p>Start your journey from the city and move into a quieter coastal travel rhythm within the hour.</p>
+              <ul class="pill-list">
+                <li>City to coast</li>
+                <li>Fast departure</li>
+                <li>Gateway route</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card explore-card">
+            <div class="explore-visual three">
+              <strong>Premium Journey</strong>
+            </div>
+            <div class="card-body">
+              <p>A brand-led travel experience that feels curated from homepage to arrival point.</p>
+              <ul class="pill-list">
+                <li>Premium design</li>
+                <li>Comfort travel</li>
+                <li>Route support</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="shell">
+        <div class="ops-panel">
+          <section class="panel">
+            <div class="section-head">
+              <span class="card-kicker">Operations</span>
+              <h2>Everything a live booking website needs in one cleaner frontend</h2>
+              <p>The single-file version keeps focus on schedule search, fleet confidence, support clarity, and post-booking trust.</p>
+            </div>
+
+            <div class="ops-grid">
+              <article class="card">
+                <span class="card-kicker">Core</span>
+                <h3>Fast reservations</h3>
+                <p>Choose your route, passenger count, and vehicle type without fighting a crowded form.</p>
+              </article>
+              <article class="card">
+                <span class="card-kicker">Core</span>
+                <h3>Seamless boarding support</h3>
+                <p>Travel details and support touchpoints reduce confusion before departure.</p>
+              </article>
+              <article class="card">
+                <span class="card-kicker">Core</span>
+                <h3>Scenic coastal comfort</h3>
+                <p>A visual-first travel experience inspired by the premium ferry style travelers expect.</p>
+              </article>
+              <article class="card">
+                <span class="card-kicker">Frontend</span>
+                <h3>Single-file delivery</h3>
+                <p>Easy to preview, zip, share, and deploy when only a pure HTML frontend is needed.</p>
+              </article>
+            </div>
+          </section>
+
+          <aside class="art-panel">
+            <span class="eyebrow">Launch-ready Presentation</span>
+            <h3 style="font-family: 'Palatino Linotype', Georgia, serif; font-size: 2rem; margin: 18px 0 12px;">Stronger launch polish without the React dependency</h3>
+            <p style="max-width: 420px; color: rgba(255, 255, 255, 0.86); line-height: 1.8;">
+              This export is useful when you want the frontend handed over as one `index.html` file inside a zip, with working interactions and no build step.
+            </p>
+            <div class="hero-tags" style="margin-top: 20px;">
+              <span>Single page</span>
+              <span>Standalone</span>
+              <span>Mobile ready</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="shell">
+        <div class="section-head">
+          <span class="card-kicker">Support</span>
+          <h2>Travel help and booking guidance</h2>
+          <p>Route help, booking guidance, and contact information collected in one clean support section.</p>
+        </div>
+
+        <div class="faq-grid">
+          <div class="accordion" id="faqAccordion">
+            <article class="faq-item open">
+              <button class="faq-question" type="button">
+                <span>How do I book with Payfikar Travels?</span>
+                <span>Open</span>
+              </button>
+              <div class="faq-answer">Choose your route, travel date, passenger count, and vehicle option in the booking form, then continue to confirm your reservation.</div>
+            </article>
+
+            <article class="faq-item">
+              <button class="faq-question" type="button">
+                <span>Can I travel with a bike or car?</span>
+                <span>Open</span>
+              </button>
+              <div class="faq-answer">Yes. The booking form includes dedicated vehicle selections for bike, car, and small truck travel.</div>
+            </article>
+
+            <article class="faq-item">
+              <button class="faq-question" type="button">
+                <span>What if a route is not available?</span>
+                <span>Open</span>
+              </button>
+              <div class="faq-answer">The local availability preview will let you know if the selected route is unavailable right now and suggest trying another option.</div>
+            </article>
+
+            <article class="faq-item">
+              <button class="faq-question" type="button">
+                <span>Does this version need React or npm?</span>
+                <span>Open</span>
+              </button>
+              <div class="faq-answer">No. This export is a pure HTML frontend with all styling and interactivity kept inside a single file.</div>
+            </article>
+          </div>
+
+          <aside class="contact-hero" id="contact">
+            <div>
+              <span class="eyebrow">Contact</span>
+              <h3 style="font-family: 'Palatino Linotype', Georgia, serif; font-size: 2rem; margin: 18px 0 12px;">Support-led ferry travel</h3>
+              <p style="color: rgba(255, 255, 255, 0.86); line-height: 1.8; margin: 0;">
+                If you need manual help with a route or booking issue, use the support details below.
+              </p>
+              <div class="contact-list">
+                <span>7989175850</span>
+                <span>support@payfikartravels.com</span>
+                <span>Plot no 30, Abhyudaya Nagar Colony, Vanasthalipuram, Hyderabad, TG-500070</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell">
+      <div class="footer-grid">
+        <section class="footer-card">
+          <h3 style="font-family: 'Palatino Linotype', Georgia, serif;">Payfikar Travels</h3>
+          <p>Premium coastal journeys, modern booking, and support-led ferry travel packed into one standalone HTML export.</p>
+        </section>
+
+        <section class="footer-card">
+          <h3 style="font-family: 'Palatino Linotype', Georgia, serif;">Quick Links</h3>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#booking">Book Now</a></li>
+            <li><a href="#fleet">Fleet</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </section>
+
+        <section class="footer-card">
+          <h3 style="font-family: 'Palatino Linotype', Georgia, serif;">Included</h3>
+          <ul>
+            <li>Single `index.html` file</li>
+            <li>Inline CSS and JavaScript</li>
+            <li>Responsive layout</li>
+            <li>Local booking preview</li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="footer-bottom">2026 Payfikar Travels. Single HTML frontend export.</div>
+    </div>
+  </footer>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const dots = Array.from(document.querySelectorAll("#sliderDots button"));
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+    const tripButtons = Array.from(document.querySelectorAll("[data-trip]"));
+    const returnDateField = document.getElementById("returnDateField");
+    const departureInput = document.getElementById("departureDate");
+    const returnInput = document.getElementById("returnDate");
+    const fromSelect = document.getElementById("from");
+    const toSelect = document.getElementById("to");
+    const passengersSelect = document.getElementById("passengers");
+    const vehicleSelect = document.getElementById("vehicle");
+    const bookingForm = document.getElementById("bookingForm");
+    const availabilityStatus = document.getElementById("availabilityStatus");
+    const summaryRoute = document.getElementById("summaryRoute");
+    const summaryDate = document.getElementById("summaryDate");
+    const summaryVehicle = document.getElementById("summaryVehicle");
+    const passengerFare = document.getElementById("passengerFare");
+    const vehicleFare = document.getElementById("vehicleFare");
+    const totalFare = document.getElementById("totalFare");
+    const faqItems = Array.from(document.querySelectorAll(".faq-item"));
+
+    const routes = [
+      { from: "Mumbai", to: "Mandwa", duration: "60 mins", fare: 390, note: "Premium passenger and vehicle booking support" },
+      { from: "Mandwa", to: "Mumbai", duration: "60 mins", fare: 390, note: "Flexible departures with vehicle and passenger options" },
+      { from: "Mumbai", to: "Alibaug", duration: "75 mins", fare: 450, note: "A smooth weekend gateway route with curated assistance" }
+    ];
+
+    const vehicleCharges = {
+      none: 0,
+      bike: 120,
+      car: 350,
+      truck: 500
+    };
+
+    let currentSlide = 0;
+    let tripType = "one-way";
+
+    function showSlide(index) {
+      currentSlide = index;
+      slides.forEach((slide, slideIndex) => {
+        slide.classList.toggle("active", slideIndex === index);
+      });
+      dots.forEach((dot, dotIndex) => {
+        dot.classList.toggle("active", dotIndex === index);
+      });
+    }
+
+    function startSlider() {
+      window.setInterval(() => {
+        showSlide((currentSlide + 1) % slides.length);
+      }, 5000);
+    }
+
+    function formatDate(dateValue) {
+      if (!dateValue) {
+        return "Date pending";
+      }
+      return new Date(dateValue + "T00:00:00").toLocaleDateString("en-IN", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric"
+      });
+    }
+
+    function populateFromOptions() {
+      const fromOptions = [...new Set(routes.map((route) => route.from))];
+      fromSelect.innerHTML = fromOptions
+        .map((option) => `<option value="${option}">${option}</option>`)
+        .join("");
+      fromSelect.value = "Mumbai";
+      populateToOptions();
+    }
+
+    function populateToOptions() {
+      const matches = routes.filter((route) => route.from === fromSelect.value);
+      const toOptions = [...new Set(matches.map((route) => route.to))];
+      toSelect.innerHTML = toOptions
+        .map((option) => `<option value="${option}">${option}</option>`)
+        .join("");
+    }
+
+    function setDates() {
+      const today = new Date();
+      const tomorrow = new Date(today);
+      tomorrow.setDate(today.getDate() + 1);
+
+      const todayValue = today.toISOString().split("T")[0];
+      const tomorrowValue = tomorrow.toISOString().split("T")[0];
+
+      departureInput.min = todayValue;
+      departureInput.value = todayValue;
+      returnInput.min = todayValue;
+      returnInput.value = tomorrowValue;
+    }
+
+    function syncReturnMin() {
+      returnInput.min = departureInput.value;
+      if (returnInput.value && returnInput.value < departureInput.value) {
+        returnInput.value = departureInput.value;
+      }
+    }
+
+    function setTripType(nextTripType) {
+      tripType = nextTripType;
+      tripButtons.forEach((button) => {
+        button.classList.toggle("active", button.dataset.trip === nextTripType);
+      });
+      returnDateField.classList.toggle("hidden", nextTripType !== "round-trip");
+    }
+
+    function renderSummary(route) {
+      const passengerCount = Number(passengersSelect.value);
+      const vehicleKey = vehicleSelect.value;
+      const vehicleLabel = vehicleKey === "none" ? "Passenger only" : vehicleKey;
+      const passengerTotal = route.fare * passengerCount;
+      const vehicleTotal = vehicleCharges[vehicleKey] || 0;
+      const total = passengerTotal + vehicleTotal;
+
+      summaryRoute.textContent = route.from + " -> " + route.to;
+      summaryDate.textContent = formatDate(departureInput.value);
+      summaryVehicle.textContent = vehicleLabel;
+      passengerFare.textContent = "Rs " + passengerTotal;
+      vehicleFare.textContent = "Rs " + vehicleTotal;
+      totalFare.textContent = "Rs " + total;
+    }
+
+    function updateAvailabilityMessage(message, isError) {
+      availabilityStatus.textContent = message;
+      availabilityStatus.className = "status " + (isError ? "error" : "success");
+    }
+
+    bookingForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const match = routes.find((route) => route.from === fromSelect.value && route.to === toSelect.value);
+
+      if (!match) {
+        updateAvailabilityMessage("Selected schedule is unavailable right now. Please choose another route.", true);
+        return;
+      }
+
+      renderSummary(match);
+      updateAvailabilityMessage(
+        "Schedule available. Estimated fare updated for " + passengersSelect.value + " passenger(s).",
+        false
+      );
+    });
+
+    fromSelect.addEventListener("change", () => {
+      populateToOptions();
+    });
+
+    departureInput.addEventListener("change", syncReturnMin);
+
+    menuToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("open");
+    });
+
+    tripButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        setTripType(button.dataset.trip);
+      });
+    });
+
+    dots.forEach((dot, index) => {
+      dot.addEventListener("click", () => showSlide(index));
+    });
+
+    faqItems.forEach((item) => {
+      const button = item.querySelector(".faq-question");
+      button.addEventListener("click", () => {
+        const isOpen = item.classList.contains("open");
+        faqItems.forEach((entry) => entry.classList.remove("open"));
+        if (!isOpen) {
+          item.classList.add("open");
+        }
+      });
+    });
+
+    populateFromOptions();
+    setDates();
+    syncReturnMin();
+    setTripType("one-way");
+    renderSummary(routes[0]);
+    startSlider();
+  </script>
+</body>
+</html>
